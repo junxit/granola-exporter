@@ -9,13 +9,13 @@ requires-python = ">=3.13"
 # changes until a commit changes it; uv.lock pins the transitive dependencies.
 # Upgrades are deliberate -- Dependabot proposes them weekly.
 dependencies = [
-    "httpx==0.28.1",
+    "httpx==0.29.0",
     "python-dotenv==1.2.4",
     # The MCP backend. Note this brings its own HTTP stack (httpx2) alongside
     # httpx, plus an ASGI server stack this tool never runs. It is isolated
     # behind mcp_api.MCPClient and imported lazily, so the public API path pays
     # none of it and the SDK can be swapped out in one file.
-    "mcp==2.3.0",
+    "mcp==2.4.0",
 ]
 
 [project.scripts]
@@ -24,7 +24,7 @@ granola-export = "granola_exporter.cli:main"
 [dependency-groups]
 dev = [
     "pytest==9.2.0",
-    "ruff==0.17.5",
+    "ruff==0.17.8",
 ]
 
 [build-system]
